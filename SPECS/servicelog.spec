@@ -1,12 +1,14 @@
 Name:           servicelog
 Version:        1.1.11
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Servicelog Tools
 
 Group:          System Environment/Base
 License:        GPLv2
 URL:            http://linux-diag.sourceforge.net/servicelog
 Source0:        http://downloads.sourceforge.net/linux-diag/%{name}-%{version}.tar.gz
+# https://bugzilla.redhat.com/show_bug.cgi?id=1088413
+Patch0:         servicelog-licence-grant-link-perm.patch 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 #Requires(pre):       shadow-utils
@@ -25,6 +27,7 @@ of service operations that have been performed on the system.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 autoreconf -fiv
@@ -53,6 +56,9 @@ help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT
 %{_mandir}/man[18]/*.[18]*
 
 %changelog
+* Mon Apr 28 2014 Jakub Čajka <jcajka@redhat.com> - 1.1.11-3
+- Resolves: #1088413 - RHEL7.0 - servicelog: License: Grant permission to link with librtas library
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.1.11-2
 - Mass rebuild 2013-12-27
 
