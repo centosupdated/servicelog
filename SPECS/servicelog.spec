@@ -1,23 +1,21 @@
 Name:           servicelog
-Version:        1.1.11
-Release:        3%{?dist}
+Version:        1.1.13
+Release:        2%{?dist}
 Summary:        Servicelog Tools
 
 Group:          System Environment/Base
 License:        GPLv2
 URL:            http://linux-diag.sourceforge.net/servicelog
 Source0:        http://downloads.sourceforge.net/linux-diag/%{name}-%{version}.tar.gz
-# https://bugzilla.redhat.com/show_bug.cgi?id=1088413
-Patch0:         servicelog-licence-grant-link-perm.patch 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 #Requires(pre):       shadow-utils
 
 BuildRequires:  libservicelog-devel >= 1.1.9-2
-BuildRequires:  autoconf libtool librtas-devel help2man
+BuildRequires:  autoconf libtool help2man
 
 # because of librtas-devel in libservicelog
-ExclusiveArch: ppc ppc64
+ExclusiveArch:  ppc64 ppc64le
 
 %description
 Command-line interfaces for viewing and manipulating the contents of
@@ -27,10 +25,9 @@ of service operations that have been performed on the system.
 
 %prep
 %setup -q
-%patch0 -p1
+./bootstrap.sh
 
 %build
-autoreconf -fiv
 %configure
 %{__make} %{?_smp_mflags}
 
@@ -56,6 +53,17 @@ help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT
 %{_mandir}/man[18]/*.[18]*
 
 %changelog
+* Fri Sep 05 2014 Jakub Čajka <jcajka@redhat.com> - 1.1.13-2
+- Related: #1088495 - trimed buildRequires
+
+* Thu Sep 04 2014 Jakub Čajka <jcajka@redhat.com> - 1.1.13-1
+- Related: #1088495 - [7.1 FEAT] servicelog package update - ppc64
+- Rebase to 1.1.13
+
+* Thu Aug 21 2014 Jakub Čajka <jcajka@redhat.com> - 1.1.12-1
+- Resolves: #1124011 - servicelog needs ppc64le added to ExclusiveArch
+- Resolves: #1088495 - [7.1 FEAT] servicelog package update - ppc64
+
 * Mon Apr 28 2014 Jakub Čajka <jcajka@redhat.com> - 1.1.11-3
 - Resolves: #1088413 - RHEL7.0 - servicelog: License: Grant permission to link with librtas library
 
