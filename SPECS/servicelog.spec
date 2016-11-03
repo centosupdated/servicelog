@@ -1,6 +1,6 @@
 Name:           servicelog
-Version:        1.1.13
-Release:        2%{?dist}
+Version:        1.1.14
+Release:        3%{?dist}
 Summary:        Servicelog Tools
 
 Group:          System Environment/Base
@@ -37,11 +37,7 @@ of service operations that have been performed on the system.
 %{__make} install DESTDIR=$RPM_BUILD_ROOT
 help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT/%{_mandir}/man8/slog_common_event.8
 
-%clean
-%{__rm} -rf $RPM_BUILD_ROOT
-
 %files
-%defattr(-,root,root,-)
 %doc COPYING
 %{_bindir}/servicelog
 %{_bindir}/v1_servicelog
@@ -53,6 +49,12 @@ help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT
 %{_mandir}/man[18]/*.[18]*
 
 %changelog
+* Thu May 05 2016 Sinny Kumari <skumari@redhat.com> - 1.1.14-3
+- Fix release number in Changelog and Release
+
+* Thu May 05 2016 Sinny Kumari <skumari@redhat.com> - 1.1.14-1
+- Resolves: #1182028 - servicelog package update 
+
 * Fri Sep 05 2014 Jakub Čajka <jcajka@redhat.com> - 1.1.13-2
 - Related: #1088495 - trimed buildRequires
 
