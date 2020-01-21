@@ -1,6 +1,6 @@
 Name:           servicelog
-Version:        1.1.14
-Release:        5%{?dist}
+Version:        1.1.15
+Release:        1%{?dist}
 Summary:        Servicelog Tools
 
 Group:          System Environment/Base
@@ -46,6 +46,9 @@ help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT
 %{_mandir}/man[18]/*.[18]*
 
 %changelog
+* Thu Oct 17 2019 Than Ngo <than@redhat.com> - 1.1.15-1
+- Resolves: #1664095, rebase to 1.1.15
+
 * Thu Aug 03 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.14-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
 
