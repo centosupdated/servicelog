@@ -1,13 +1,14 @@
 Name:           servicelog
-Version:        1.1.15
+Version:        1.1.16
 Release:        1%{?dist}
 Summary:        Servicelog Tools
 
 Group:          System Environment/Base
 License:        GPLv2
-URL:            http://linux-diag.sourceforge.net/servicelog
-Source0:        http://downloads.sourceforge.net/linux-diag/%{name}-%{version}.tar.gz
+URL:            https://github.com/power-ras/servicelog
+Source0:        https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
+BuildRequires:  make
 BuildRequires:  libservicelog-devel >= 1.1.9-2
 BuildRequires:  autoconf libtool librtas-devel help2man
 
@@ -21,7 +22,7 @@ for performing system service operations, and for providing a history
 of service operations that have been performed on the system.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 autoreconf -fiv
@@ -46,6 +47,9 @@ help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT
 %{_mandir}/man[18]/*.[18]*
 
 %changelog
+* Tue May 10 2022 Than Ngo <than@redhat.com> - 1.1.16-1
+- Resolves: #2050886, rebase to 1.1.16
+
 * Thu Oct 17 2019 Than Ngo <than@redhat.com> - 1.1.15-1
 - Resolves: #1664095, rebase to 1.1.15
 
