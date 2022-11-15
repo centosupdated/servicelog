@@ -1,22 +1,18 @@
 Name:           servicelog
-Version:        1.1.15
-Release:        8%{?dist}
+Version:        1.1.16
+Release:        1%{?dist}
 Summary:        Servicelog Tools
 
 License:        GPLv2
 URL:            https://github.com/power-ras/servicelog
 Source0:        https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires: make
+BuildRequires:  make
 BuildRequires:  libservicelog-devel >= 1.1.9-2
 BuildRequires:  autoconf libtool librtas-devel help2man
 
 # because of librtas-devel in libservicelog
 ExclusiveArch: ppc %{power64}
-
-# Patch to work around build failing to generate manpages on PowerNV builders
-# See https://github.com/power-ras/servicelog/pull/2
-Patch0001: 0001-slog_common_event-Allow-help-and-version-even-on-uns.patch
 
 %description
 Command-line interfaces for viewing and manipulating the contents of
@@ -25,8 +21,7 @@ for performing system service operations, and for providing a history
 of service operations that have been performed on the system.
 
 %prep
-%setup -q
-%patch0001 -p1
+%autosetup -p1
 
 %build
 autoreconf -fiv
@@ -51,6 +46,9 @@ help2man -s 8 -N $RPM_BUILD_ROOT/%{_sbindir}/slog_common_event > $RPM_BUILD_ROOT
 %{_mandir}/man[18]/*.[18]*
 
 %changelog
+* Tue May 10 2022 Than Ngo <than@redhat.com> - 1.1.16-1
+- Resolves: #2050885, rebase to 1.1.16
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 1.1.15-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
